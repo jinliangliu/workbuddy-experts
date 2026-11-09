@@ -16,8 +16,8 @@
     {
       "name": "stm32-fw-codegen",
       "source": "./plugins/stm32-fw-codegen",
-      "description": "STM32 embedded firmware code generation team: from schematic/netlist to compilable FreeRTOS projects, with driver templates, RTOS architecture, safety review and on-board verification.",
-      "version": "1.4.0",
+      "description": "STM32 embedded firmware code generation team: delivers compilable FreeRTOS code directly from requirements in single-turn / low-privilege environments, with a bundled minimal project skeleton, driver templates, RTOS architecture and MISRA-C safety review.",
+      "version": "1.5.0",
       "license": "MIT"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "stm32-fw-codegen",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "STM32 embedded firmware code generation team: from schematic/netlist to compilable FreeRTOS projects, with driver templates, RTOS architecture, safety review and on-board verification.",
   "author": {
     "name": "jinliang.liu",
@@ -56,14 +56,14 @@
     "zh": "STM32 固件代码生成专家团"
   },
   "displayDescription": {
-    "en": "Turns schematics and netlists into compilable STM32 + FreeRTOS firmware: peripheral models, Jinja2 driver templates, RTOS/state-machine architecture, MISRA-C safety review and on-board OTA verification.",
-    "zh": "从原理图生成可编译 STM32+FreeRTOS 固件：驱动模板、RTOS 架构、安全审查与上板验证"
+    "en": "Generates compilable STM32 + FreeRTOS firmware directly from requirements: pin configuration, driver code, RTOS tasks and MISRA-C safety review, with a full multi-role pipeline when hardware files are available.",
+    "zh": "从需求直接生成可编译 STM32+FreeRTOS 固件：引脚配置、驱动代码、任务划分与安全审查"
   },
   "avatar": "avatars/team.png",
   "categoryId": "02-Engineering",
   "defaultInitPrompt": {
-    "zh": "我有一个 STM32 板子（附原理图/网表），帮我生成一版可编译的 FreeRTOS 固件工程骨架，并把引脚、外设和任务都配置好。",
-    "en": "I have an STM32 board (schematic/netlist attached). Generate a compilable FreeRTOS firmware project skeleton with pins, peripherals and tasks configured."
+    "zh": "用 STM32G0B1RE 写一版可编译的 FreeRTOS 最小工程：GPIO、USART2、一个 100ms 周期任务，给出 CMakeLists.txt 和 main.c。",
+    "en": "Write a compilable minimal FreeRTOS project for STM32G0B1RE: GPIO, USART2 and one 100 ms periodic task. Deliver CMakeLists.txt and main.c."
   },
   "plugin": "stm32-fw-codegen",
   "tags": [
@@ -73,16 +73,16 @@
   ],
   "quickPrompts": [
     {
-      "zh": "我有一个 STM32 板子（附原理图/网表），帮我生成一版可编译的 FreeRTOS 固件工程骨架，并把引脚、外设和任务都配置好。",
-      "en": "I have an STM32 board (schematic/netlist attached). Generate a compilable FreeRTOS firmware project skeleton with pins, peripherals and tasks configured."
+      "zh": "用 STM32G0B1RE 写一版可编译的 FreeRTOS 最小工程：GPIO、USART2、一个 100ms 周期任务，给出 CMakeLists.txt 和 main.c。",
+      "en": "Write a compilable minimal FreeRTOS project for STM32G0B1RE: GPIO, USART2 and one 100 ms periodic task. Deliver CMakeLists.txt and main.c."
     },
     {
-      "zh": "帮我为一块新的 SPI Flash（或 IMU、温压传感器）写一套驱动模板 + 器件模型 + 主机侧单元测试，接入代码生成管线。",
-      "en": "Write a full driver template set (model YAML + C template + host unit test) for a new SPI flash / IMU / pressure sensor and wire it into the code generation pipeline."
+      "zh": "给 SPI Flash 写一套 C 驱动（.h + .c）：初始化、读、写、扇区擦除，并标出 MISRA C:2012 注意点。",
+      "en": "Write a C SPI flash driver (.h + .c) with init, read, write and sector erase, and flag the MISRA C:2012 concerns."
     },
     {
-      "zh": "审查这份生成的固件源码：RTOS 任务划分、ISR 共享数据、中断标志清除、失效安全路径与 MISRA C:2012 合规性。",
-      "en": "Review this generated firmware source: RTOS task partitioning, ISR shared data, interrupt flag clearing, fail-safe paths and MISRA C:2012 compliance."
+      "zh": "列出 Cortex-M0+ 上 ISR 与 RTOS 任务共享数据时最常见的 5 个错误，每个给出修正后的代码片段。",
+      "en": "List the five most common mistakes when an ISR shares data with an RTOS task on Cortex-M0+ and give a corrected code snippet for each."
     }
   ],
   "members": [

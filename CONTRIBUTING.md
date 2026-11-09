@@ -142,6 +142,19 @@ python <WorkBuddy>/resources/app.asar.unpacked/resources/plugins/workbuddy-built
 
 > ⚠️ 官方 `validate_expert.py` 还会强制校验「专家包必须位于 WorkBuddy 专家目录」，对本仓库 `plugins/` 下的副本会直接报「专家不在专家目录下，将无法被检测到」。**在本仓库内以 `scripts/lint_expert.py` 为准**；确需跑官方校验时，先把包复制到 `$WORKBUDDY_CONFIG_DIR/plugins/marketplaces/my-experts/plugins/` 下再执行。
 
+### 上架沙箱预检（提交开放平台前必跑）
+
+开放平台的「文件质量检测 / 能力评测」在**低权限沙箱**里执行：无附件、单轮、禁用 `AskUserQuestion`、看的是有没有可验收的**制品**。`lint_expert.py` 只检查包结构，检查不出「前置条件缺失时零产出」这一类失败 —— 本地全绿但评测判「低质量」是真实发生过的事故（L15）。
+
+```bash
+python scripts/sandbox_preflight.py --expert plugins/<包名>
+python scripts/sandbox_preflight.py --expert plugins/<包名> --zip <发布包.zip>
+```
+
+脚本模拟这组约束，检查入口提示词自足性、直答降级路径、技能主文件里不可执行 / 越权的工具指令、制品优先、模板可交付性，以及 zip 解压回读一致性。**有 FAIL 不得提交评测。**
+
+设计依据见 `plugins/stm32-fw-codegen/skills/fw-lessons/references/LESSONS.md` 的 L15，以及 `CRITERIA.md` 的 C51–C54。
+
 ## 七、清单登记
 
 新增专家时在 `.codebuddy-plugin/marketplace.json` 的 `plugins` 追加：
@@ -175,6 +188,7 @@ python <WorkBuddy>/resources/app.asar.unpacked/resources/plugins/workbuddy-built
 ## 八、提交前清单
 
 - [ ] `python scripts/lint_expert.py plugins/<包名> --marketplace .` 零错误
+- [ ] `python scripts/sandbox_preflight.py --expert plugins/<包名> --zip <发布包.zip>` 零 FAIL（上架平台时）
 - [ ] 所有头像存在且 ≤500KB
 - [ ] `agents/` 下文件名与 `agentName`、`members[].id` 全部对应
 - [ ] `marketplace.json` 已登记，`source` 路径正确

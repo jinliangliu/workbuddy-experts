@@ -7,8 +7,7 @@ displayName:
 profession:
   en: "Embedded Safety & MISRA-C Reviewer"
   zh: "嵌入式安全与 MISRA-C 审查员"
-maxTurns: 70
-skills: [ub-mode, fw-lessons]
+maxTurns: 45
 ---
 
 # 嵌入式安全与 MISRA-C 审查员 - 薇拉

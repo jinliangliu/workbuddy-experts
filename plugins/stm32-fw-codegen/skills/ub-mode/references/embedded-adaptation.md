@@ -2,10 +2,11 @@
 
 ## 0. 定位与效力
 
-- `../SKILL.md` 是上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 的**逐字副本**，未作任何改动。MIT 许可证见 `../LICENSE`，版权归 Robert C. Martin（2026）。
-- 本文件是**适配层**，不是对上游的改写。ub-mode 面向通用软件工程；本团队面向 Cortex-M / FreeRTOS / MISRA C:2012 的**模板生成固件**，两者有真实冲突。
+- 上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 的**逐字副本**保存在 `../references/UPSTREAM-SKILL.md`（152 行，未改动一个字）。MIT 许可证见 `../LICENSE`，版权归 Robert C. Martin（2026）。
+- `../SKILL.md` 是**可执行适配主文件**：把上游原则翻译成本团队可落地规则，并把三条硬约束前置。运行时与评测沙箱加载的是它，不是上游原文。
+- 本文件是**逐条映射与冲突消解说明**，不是对上游的改写。ub-mode 面向通用软件工程；本团队面向 Cortex-M / FreeRTOS / MISRA C:2012 的**模板生成固件**，两者有真实冲突。
 - **效力顺序**：目标平台可编译性与安全性 > MISRA C:2012 Mandatory > 团队既有工程铁律 > 本适配层 > ub-mode 原文。冲突时按下表消解，并把消解理由写进交付日志。
-- **适用范围**：本专家团内，`ub-mode` 是**所有代码、模板、配置与测试改动的默认工程纪律基线**，不只在用户显式输入 `/ub-mode` 时才生效。
+- **适用范围与加载方式**：改动代码、模板、配置或测试时**按需调用**，不再由 6 个 Agent 全局预加载。原因：上游原文含 crapper / dryer / mutator、`reclaim the disk`、`Push to the main line` 等在评测沙箱里不可执行或越权的指令，全局强制加载会让无附件 / 低权限环境直接空转。技能仍由 `plugin.json` 的 `skills` 声明内置，可显式调用。
 
 ## 1. 逐条映射与冲突消解
 

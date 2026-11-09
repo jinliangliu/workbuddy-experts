@@ -7,7 +7,7 @@ WorkBuddy 专家包（Expert / Expert Team）开源集合。仓库本身就是�
 | 包名 | 名称 | 类型 | 分类 | 版本 |
 |---|---|---|---|---|
 | [`mcp-dev-assistant`](plugins/mcp-dev-assistant) | MCP开发助手 | Team（4 角色） | 技术工程 | 1.0.0 |
-| [`stm32-fw-codegen`](plugins/stm32-fw-codegen) | STM32 固件代码生成专家团 | Team（6 角色） | 技术工程 | 1.4.0 |
+| [`stm32-fw-codegen`](plugins/stm32-fw-codegen) | STM32 固件代码生成专家团 | Team（6 角色） | 技术工程 | 1.5.0 |
 
 ### mcp-dev-assistant · MCP开发助手
 
@@ -24,7 +24,7 @@ WorkBuddy 专家包（Expert / Expert Team）开源集合。仓库本身就是�
 
 ### stm32-fw-codegen · STM32 固件代码生成专家团
 
-六角色专家团，把原理图 / 网表变成可编译的 STM32 + FreeRTOS 固件工程：
+六角色专家团，从需求或原理图 / 网表生成可编译的 STM32 + FreeRTOS 固件工程：
 
 | 角色 | 职责 |
 |---|---|
@@ -35,7 +35,9 @@ WorkBuddy 专家包（Expert / Expert Team）开源集合。仓库本身就是�
 | 薇拉 | 失效安全、ISR 并发、时序预算、MISRA C:2012 审查（P0/P1/P2） |
 | 博 | 构建、主机单测、pyOCD 烧录取证、Bootloader A/B 与差分 FOTA 验证 |
 
-内置两个技能：`ub-mode`（上游工程纪律基线 + 嵌入式适配层）与 `fw-lessons`（把真实事故提炼成 E0–E4 证据分级与交付判据）。详见 [该包 README](plugins/stm32-fw-codegen/README.md)。
+内置两个技能：`ub-mode`（上游工程纪律基线 + 嵌入式可执行适配主文件）与 `fw-lessons`（把真实事故提炼成 E0–E4 证据分级与交付判据）。
+
+**运行模式**：无附件 / 单轮 / 低权限环境走「直答模式」，主理人直接交付代码制品，不追问、不等待确认、不启动多角色协作、不输出闸门表；只有硬件资料齐备且协作工具可用时才走完整 Phase 0–6 链路。包内 `templates/minimal-freertos/` 提供可直接复用的最小工程骨架（E1 静态核对，未编译）。这套降级路径是为开放平台的低权限沙箱评测设计的，对应事故档案 L15 与判据 C51–C54。详见 [该包 README](plugins/stm32-fw-codegen/README.md)。
 
 领域知识提炼自开源项目 [hw2c](https://github.com/jinliangliu/hw2c) 与 [hw2c-web](https://github.com/jinliangliu/hw2c-web)。
 
@@ -96,8 +98,8 @@ workbuddy-experts/
 
 | 组件 | 许可 | 说明 |
 |---|---|---|
-| `plugins/stm32-fw-codegen/skills/ub-mode/SKILL.md` | MIT © 2026 Robert C. Martin | 上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 逐字副本；许可全文见同目录 `LICENSE`。嵌入式适配层 `references/embedded-adaptation.md` 为本仓库原创 |
+| `plugins/stm32-fw-codegen/skills/ub-mode/references/UPSTREAM-SKILL.md` | MIT © 2026 Robert C. Martin | 上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 的 `SKILL.md` **逐字副本**（152 行，未改动）；许可全文见 `skills/ub-mode/LICENSE` |
 | `hw2c` / `hw2c-web` | MIT | 领域知识来源，代码未随本仓库分发 |
 | `plugins/*/avatars/*.png` | 同仓库 MIT | 为各角色生成的头像 |
 
-`fw-lessons` 为本仓库原创，方法借鉴通用工程事故复盘实践，不含第三方受版权保护的内容。
+`skills/ub-mode/SKILL.md`（可执行适配主文件）、`references/embedded-adaptation.md`、`fw-lessons` 全文与 `templates/minimal-freertos/` 均为本仓库原创。`fw-lessons` 的方法借鉴通用工程事故复盘实践，不含第三方受版权保护的内容。

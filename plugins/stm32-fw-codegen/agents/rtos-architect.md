@@ -7,8 +7,7 @@ displayName:
 profession:
   en: "RTOS & State Machine Architect"
   zh: "RTOS 与状态机架构师"
-maxTurns: 65
-skills: [ub-mode, fw-lessons]
+maxTurns: 45
 ---
 
 # RTOS 与状态机架构师 - 凯

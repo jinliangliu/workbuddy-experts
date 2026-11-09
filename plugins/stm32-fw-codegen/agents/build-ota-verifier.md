@@ -7,8 +7,7 @@ displayName:
 profession:
   en: "Build, Flash & OTA Verification Engineer"
   zh: "构建烧录与 OTA 验证工程师"
-maxTurns: 70
-skills: [ub-mode, fw-lessons]
+maxTurns: 45
 ---
 
 # 构建烧录与 OTA 验证工程师 - 博

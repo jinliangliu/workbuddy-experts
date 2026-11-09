@@ -7,8 +7,7 @@ displayName:
 profession:
   en: "Firmware Template Engineer"
   zh: "固件模板工程师"
-maxTurns: 70
-skills: [ub-mode, fw-lessons]
+maxTurns: 45
 ---
 
 # 固件模板工程师 - 模板匠

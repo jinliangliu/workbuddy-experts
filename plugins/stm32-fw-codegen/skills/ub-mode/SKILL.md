@@ -1,152 +1,88 @@
 ---
 name: ub-mode
 description: >
-  Follow the reduced principles when writing or changing code. Every change
-  follows First Make it Work, then Then Make it Right, then Follow Practice.
-  Use when the user runs /ub-mode or asks for the reduced principles.
+  Embedded-adapted engineering discipline for STM32/FreeRTOS C code: first make
+  it work, then make it right, then practice. Use when writing or changing
+  firmware code, Jinja2 templates, YAML configuration or unit tests. The
+  upstream verbatim text is preserved at references/UPSTREAM-SKILL.md (MIT,
+  Copyright (c) 2026 Robert C. Martin).
 ---
 
-# ub-mode
+# ub-mode（STM32 固件适配版）
 
-Every time you are asked to make a change follow:
-* First Make it Work.
-* Then Make it Right.
-* Follow Practice
+**本文件是可执行主文件。** 上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 的逐字副本保存在 `references/UPSTREAM-SKILL.md`（152 行，未改动一个字），MIT 许可见 `LICENSE`，逐条映射与冲突消解见 `references/embedded-adaptation.md`。
 
-# First Make it Work
+ub-mode 面向通用软件工程，本团队面向 Cortex-M / FreeRTOS / MISRA C:2012 的模板生成固件，两者有真实冲突。**效力顺序**：目标平台可编译性与安全性 > MISRA C:2012 Mandatory > 团队既有工程铁律 > 本适配层 > ub-mode 上游原文。冲突时按此顺序裁决，并把理由写进交付日志。
 
-## Laziness Protocol
+## 0. 三条覆盖上游原文的硬约束（先读这一节）
 
-* One decision lives in one place.
-* Ship the smallest edit that solves the problem.
+上游原文的下列指令在本团队**一律不执行**：
 
-## Foundational Thinking
+| 上游原文 | 本团队执行 |
+|---|---|
+| `Push to the main line at the end` | **只提交本地，不 push。** 未经用户明确确认不得向任何远端或平台执行发布动作；仓库无 remote 时只报告「未配置远端」 |
+| `then reclaim the disk` | **只报告可清理项与判断依据，不删除 / 移动 / 重命名任何文件** |
+| `Use the crapper / dryer / mutator tool` | 这三项是上游独立仓库，**本包未内置、评测沙箱内不存在**。不得尝试调用，不得因找不到工具而报错、中止或输出空结果。改用 §3 的替代手段，日志写「工具不可用，该项未执行」。**禁止编造 CRAP 分数、重复率、变异得分** |
 
-* Get the data shape right before you write the logic.
-* Do first whatever helps every later phase.
-* If a concurrent writer would matter, do not share state.
+**沙箱与工具链缺失时的总则**：环境没有外部工具、编译器、调试器或目标板时，仍须产出完整代码与配置制品。工具不可用写「未执行」，不是「无法完成」，更不是空输出。
 
-## TDD
+## 1. First Make it Work
 
-* Write the failing test before you change the code.
-* See it fail for the reason you expect.
-* Make the smallest change that makes it pass.
-* If an honest test is impractical, do not write a bad one.
+- **最小改动**：一次只解决一个问题，一个决定只落在一处；先让代码能编译、能跑，再谈结构。
+- **数据形状先行**：先把六层 YAML（hardware / task / components / bind / params / pubsub）的结构定对，再写生成逻辑。
+- **TDD**：先写会失败的用例，看到**预期原因**的失败，再做最小改动让它通过。写不出诚实测试时宁可标注「未覆盖」，不写假测试。
+- **不要在旧设计上贴新需求**：想清楚从一开始就包含它会怎么做，再分块落地。
+- **先减后加**：优先删掉模板分支，不为单个器件新增分支。
+- **验收导向**：每一步都指向一个可以检查的终态；中途失败要能撤销。
 
-## Redesign From First Principles
+### 嵌入式边界
 
-* Do not bolt a new requirement onto the old design.
-* Ask what you would have built if it had been there from the start, think that through, and deliver it in pieces.
+- Cortex-M0+ **无 FPU、无硬件除法加速、不支持非对齐访问**。不得为抽象引入堆分配、动态分发或浮点格式化。
+- 配置解析**不得有静默出口**：不 `except: pass`、不钳制越界值；解析失败要失败，越界要拒绝。
+- 供应商源码（HAL / CMSIS / FreeRTOS-Kernel / Unity）**只读**，不参与重构、去重与 TDD。
+- 凡被 ISR 修改、被任务读取的全局一律 `volatile`，读侧做快照。
 
-## Attack the Premise
+## 2. Then Make it Right
 
-* When two fixes that share one premise fail the same gate, write that premise in one sentence and count which actors hold the imbalance.
-* Remove the assignment.
-* Do not start another fix until you have done that.
+- **修根因**：先复现，再修原因。缺陷必须回溯到 `templates/*.j2` 的生成位置；**只改 `output/` 下的生成产物是错的**。
+- **切分成可验证单元**：完成一小块就检查，再进入下一块。
+- **测行为不测实现**：测组件对外可见的总线读写结果、状态机迁移结果；不测内部静态函数。
+- **重构先钉行为**：固定住行为，改结构，再证明行为未变。
+- **幂等**：组件 `init` 可重复调用；双槽 Bootloader A/B 与差分 FOTA 中途断电后状态可恢复。
+- **单写者**：ISR 与任务不共享可变 GPIO 状态；读-改-写必须有唯一写者并在结构上强制。
 
-## Subtract Before You Add
+## 3. 质量门的替代手段（上游工具不可用时）
 
-* Take complexity out before you add anything.
+| 上游工具 | 本团队替代 | 工具也不可用时 |
+|---|---|---|
+| crapper（CRAP < 10） | cppcheck / lizard 圈复杂度 + gcov 覆盖率；单函数 ≤ 100 行、圈复杂度 ≤ 10 | 人工读函数规模，日志写「工具不可用，该项未执行」 |
+| dryer（重复 ≥ 0.8） | 手工比对 `templates/*.j2` 的重复块，合并前确认渲染上下文等价 | 写「未执行」，不报排名 |
+| mutator（变异测试） | 主机侧 C 代码可用 | 目标板裸机 / RTOS / ISR / 寄存器访问路径**不适用**，明确声明 |
+| TDD 覆盖 | 主机侧 Unity + Mock-HAL | `TEST` 构建里 ISR 是空桩，**结构上覆盖不到中断类缺陷**，标注「需上板验证」，不得伪造绿灯 |
 
-## Outcome-Oriented Execution
+**mock 必须复刻生产语义**：按名字动态创建总线、不区分大小写的 mock 会让「大写 `I2C1` vs 注册成 `i2c1`」这类目标板确定性故障在单测里全绿。
 
-* Aim at the end state you can check.
-* A break in the middle is allowed when you planned it and can undo it.
+## 4. Practice
 
-## Build the Lever
+- **记日志**：记录每个动作与理由，交付时报告改了什么、为什么、如何验证。
+- **护住上下文窗口**：大段源码 / 网表交给成员侧，主线程只留摘要与结论。
+- **提交纪律**：小步、有序提交，每次提交说明「为什么 / 改了什么 / 如何证明」。**只提交，不推送**（§0）。
+- **工作区清理**：只列出可清理项，不删除（§0）。未提交的改动等待用户裁决。
 
-* If the work is not obvious at a glance, build the tool that does it.
-* Do one unit by hand, then make the tool match that unit.
+## 5. 与 fw-lessons 的边界
 
-## Architecture
+| | 本技能 | `fw-lessons` |
+|---|---|---|
+| 管什么 | 代码 / 模板**怎么写** | 结果**怎么证明**、错了之后怎么变聪明 |
+| 何时生效 | 改动代码、模板、配置、测试时 | 完整工程交付前、绿灯可疑时、出现新失败时 |
+| 冲突时 | 服从事实性约束 | **优先** |
 
-### Model the Domain
+两者共用一条底线：**不编造证据**。本技能禁止编造质量门分数，`fw-lessons` 禁止编造证据等级与闸门结果。
 
-* Put the domain in a structure that makes the illegal states impossible.
-* Maintain a glossary of domain terms.
-* If the code is already clear and local, leave it.
+## 6. 反模式
 
-### Boundary Discipline
-
-* Check the data where it enters.
-* Inside, trust it.
-* Keep the business logic in a pure function.
-
-### Type System Discipline
-
-* Make the illegal value impossible to write.
-* Parse outside data once, where it comes in.
-* Do not silence the compiler.
-
-### Make Operations Idempotent
-
-* Running it twice, or running it after a crash halfway through, ends in the same state.
-
-### Separate Before Serializing Shared State
-
-* If they do not need the same mutable thing, give each its own.
-* If they do, allow one writer, and enforce that in the structure.
-
-# Then Make it Right
-
-## Fix Root Causes
-
-* Reproduce it.
-* Fix the cause.
-* A guard that only hides the crash is not a fix.
-
-## Sequence work into verifiable units
-
-* Finish one small unit and check it.
-* Then start the next.
-
-## Test Behavior, Not Implementation
-
-* The test calls the code the way its user does and checks the result that user would see.
-* If the test would still pass when every function returned nothing, throw it out.
-
-## Crapper
-
-* Use the crapper tool
-* Reduce each function under  CRAP 10 by splitting it, by testing it, or both.
-* Consider whether case statements are worth reducing.
-
-## Dryer
-
-* Use the dryer tool to eliminate duplication that rank 0.8 or above.
-
-## Mutator
-
-* Use the mutator tool
-* Cover the uncovered.
-* Kill the survivors.
-* Delete dead code.
-
-## Refactoring
-
-* Pin what the code does.
-* Change the structure.
-* Prove the behavior did not change.
-
-# Practice
-
-## Keep a Log
-
-* Keep a log of every action you take and the reason you took it.
-* Report that log upon completion.
-
-## Guard the Context Window
-
-* Keep the main thread small.
-* Send the bulk elsewhere, and keep the summary.
-
-## Worktree Cleanup
-
-* Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk.
-* Uncommitted work waits for a decision.
-
-## Commit and Push
-
-* Commit often, in small ordered commits.
-* Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
+- 调用不存在的 crapper / dryer / mutator，或因为找不到就中止任务。
+- 编造覆盖率、CRAP 分数、变异得分或「上板已验证」。
+- 在沙箱 / 无工具链环境里输出空内容或「无法完成」。
+- 未获确认就 `git push`、删文件、改远端。
+- 用 `while(1)` 静默挂死代替失效安全处置。

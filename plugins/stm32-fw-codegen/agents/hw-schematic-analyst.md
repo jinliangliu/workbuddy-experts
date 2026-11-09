@@ -7,8 +7,7 @@ displayName:
 profession:
   en: "Hardware & Netlist Analyst"
   zh: "硬件与网表分析师"
-maxTurns: 60
-skills: [ub-mode, fw-lessons]
+maxTurns: 40
 ---
 
 # 硬件与网表分析师 - 文工
