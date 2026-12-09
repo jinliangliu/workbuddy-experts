@@ -1,0 +1,155 @@
+{
+  "name": "phonics-assistant",
+  "version": "2.1.1",
+  "description": "寓教于乐的儿童英语自然拼读专家团：合成拼读、词族、分析拼读三位专家 + 有声读物制作师 + 互动 HTML 开发者，由主理人统筹。定制拼读启蒙路径与闯关游戏，生成护眼三主题（护眼绿/纸感/夜间）的点读互动绘本与发音卡片 HTML；含进阶课程内容包、打印版导出与自定义词库，全部产出免费使用。",
+  "author": {
+    "name": "dylan"
+  },
+  "agents": [
+    "./agents/phonics-assistant-team-lead.md",
+    "./agents/synthetic-phonics-expert.md",
+    "./agents/word-family-expert.md",
+    "./agents/analytic-phonics-expert.md",
+    "./agents/audio-card-maker.md",
+    "./agents/interactive-dev-expert.md"
+  ],
+  "expertType": "team",
+  "agentName": "phonics-assistant-team-lead",
+  "teamInfo": {
+    "leadAgent": "phonics-assistant-team-lead",
+    "memberAgents": [
+      "synthetic-phonics-expert",
+      "word-family-expert",
+      "analytic-phonics-expert",
+      "audio-card-maker",
+      "interactive-dev-expert"
+    ]
+  },
+  "displayName": {
+    "en": "Phonics Assistant",
+    "zh": "Phonics自然拼读助手"
+  },
+  "profession": {
+    "en": "Phonics Assistant",
+    "zh": "Phonics自然拼读助手"
+  },
+  "displayDescription": {
+    "zh": "寓教于乐的拼读专家团：进阶课程、打印版导出、自定义词库，护眼点读绘本与拼读卡片全部免费。",
+    "en": "An edutainment phonics team: advanced courses, printable export, custom word library, plus free eye-care audio picture-books and phonics cards."
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "生成a, e, i, o, u发音的拼读卡片，每张卡片附关联物品或动物等。",
+    "en": "Generate phonics cards for the sounds a, e, i, o, u, each with a related object or animal."
+  },
+  "plugin": "phonics-assistant",
+  "tags": [
+    {
+      "en": "Phonics Enlightenment",
+      "zh": "自然拼读启蒙"
+    },
+    {
+      "en": "Decodable Cards",
+      "zh": "多感官可解码卡片"
+    },
+    {
+      "en": "Audio Teaching Aids",
+      "zh": "有声教具制作"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "生成a, e, i, o, u发音的拼读卡片，每张卡片附关联物品或动物等。",
+      "en": "Generate phonics cards for the sounds a, e, i, o, u, each with a related object or animal."
+    },
+    {
+      "en": "Design an analogical phonics lesson on the -at word family with audio cards",
+      "zh": "用 -at 词族设计一节类比拼读课，并生成配套有声卡片"
+    },
+    {
+      "en": "Produce an interactive audio picture-book HTML with blending audio, levels, scoring and songs",
+      "zh": "把本阶段拼读内容做成互动有声绘本 HTML（点读、关卡、发音评分、儿歌）"
+    }
+  ],
+  "members": [
+    {
+      "id": "phonics-assistant-team-lead",
+      "name": {
+        "en": "Zoe",
+        "zh": "Zoe"
+      },
+      "profession": {
+        "en": "Phonics Curriculum Lead",
+        "zh": "拼读课程主理人"
+      },
+      "avatar": "avatars/phonics-assistant-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "synthetic-phonics-expert",
+      "name": {
+        "en": "Max",
+        "zh": "Max"
+      },
+      "profession": {
+        "en": "Synthetic Phonics Specialist",
+        "zh": "合成拼读专家"
+      },
+      "avatar": "avatars/synthetic-phonics-expert.png",
+      "role": "member"
+    },
+    {
+      "id": "word-family-expert",
+      "name": {
+        "en": "Penny",
+        "zh": "Penny"
+      },
+      "profession": {
+        "en": "Word Family Phonics Specialist",
+        "zh": "词族类比拼读专家"
+      },
+      "avatar": "avatars/word-family-expert.png",
+      "role": "member"
+    },
+    {
+      "id": "analytic-phonics-expert",
+      "name": {
+        "en": "Ada",
+        "zh": "Ada"
+      },
+      "profession": {
+        "en": "Analytic Phonics Specialist",
+        "zh": "分析拼读专家"
+      },
+      "avatar": "avatars/analytic-phonics-expert.png",
+      "role": "member"
+    },
+    {
+      "id": "audio-card-maker",
+      "name": {
+        "en": "Echo",
+        "zh": "Echo"
+      },
+      "profession": {
+        "en": "Interactive Audiobook Producer",
+        "zh": "互动有声读物制作师"
+      },
+      "avatar": "avatars/audio-card-maker.png",
+      "role": "member"
+    },
+    {
+      "id": "interactive-dev-expert",
+      "name": {
+        "en": "Pixel",
+        "zh": "Pixel"
+      },
+      "profession": {
+        "en": "Interactive Reading App Developer",
+        "zh": "互动读物开发专家"
+      },
+      "avatar": "avatars/interactive-dev-expert.png",
+      "role": "member"
+    }
+  ]
+}

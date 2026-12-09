@@ -8,6 +8,7 @@ WorkBuddy 专家包（Expert / Expert Team）开源集合。仓库本身就是�
 |---|---|---|---|---|
 | [`mcp-dev-assistant`](plugins/mcp-dev-assistant) | MCP开发助手 | Team（4 角色） | 技术工程 | 1.0.0 |
 | [`stm32-fw-codegen`](plugins/stm32-fw-codegen) | STM32 固件代码生成专家团 | Team（6 角色） | 技术工程 | 1.5.0 |
+| [`phonics-assistant`](plugins/phonics-assistant) | Phonics自然拼读助手 | Team（6 角色） | 内容创作 | 2.1.1 |
 
 ### mcp-dev-assistant · MCP开发助手
 
@@ -41,6 +42,23 @@ WorkBuddy 专家包（Expert / Expert Team）开源集合。仓库本身就是�
 
 领域知识提炼自开源项目 [hw2c](https://github.com/jinliangliu/hw2c) 与 [hw2c-web](https://github.com/jinliangliu/hw2c-web)。
 
+### phonics-assistant · Phonics自然拼读助手
+
+六角色专家团，覆盖儿童英语自然拼读「听—说—拼—读」完整路径：
+
+| 角色 | 职责 |
+|---|---|
+| Zoe（主理人） | 学情评估、路径规划、调度与验收 |
+| Max | 合成拼读：音素意识训练、字母-音素对应、blending / segmenting |
+| Penny | 词族类比拼读：rime/onset、锚点词推理、换首音游戏 |
+| Ada | 分析拼读：整体词归纳发音规律、Sight Words / Tricky Words |
+| Echo | 有声读物制作：内容脚本包、逐词点读标注、听辨题库、儿歌节奏 |
+| Pixel | 互动读物开发：单文件 HTML、Web Speech 语音引擎、SVG 场景、GSAP 语义化动效 |
+
+产物为护眼三主题（护眼绿 / 纸感 / 夜间）的点读绘本与拼读卡片，横屏 16:9、基准 1024×576、容器查询等比缩放；含进阶课程内容包、打印版导出与自定义词库，全部产出免费使用。
+
+包内 `references/modern-web/` 收录 20 篇 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) 精选指南（Apache-2.0），用于约束卡片与绘本的现代 Web 实现。详见 [该包 README](plugins/phonics-assistant/README.md)。
+
 ## 安装
 
 ### 方式一：作为市场源
@@ -68,6 +86,7 @@ workbuddy-experts/
 │   └── marketplace.json          # 市场清单，每个专家在此登记一条
 ├── plugins/
 │   ├── mcp-dev-assistant/        # 一个专家包 = 一个目录
+│   ├── phonics-assistant/        # Phonics自然拼读助手（含 references/modern-web/）
 │   └── stm32-fw-codegen/
 │       ├── .codebuddy-plugin/plugin.json
 │       ├── agents/               # 每角色一个 MD，文件名 = agentName / members[].id
@@ -100,6 +119,7 @@ workbuddy-experts/
 |---|---|---|
 | `plugins/stm32-fw-codegen/skills/ub-mode/references/UPSTREAM-SKILL.md` | MIT © 2026 Robert C. Martin | 上游 [unclebob/ub-mode](https://github.com/unclebob/ub-mode) 的 `SKILL.md` **逐字副本**（152 行，未改动）；许可全文见 `skills/ub-mode/LICENSE` |
 | `hw2c` / `hw2c-web` | MIT | 领域知识来源，代码未随本仓库分发 |
+| `plugins/phonics-assistant/references/modern-web/*.md` | Apache-2.0 © Google LLC 及贡献者 | 上游 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 的 20 篇指南逐字副本；许可全文见 `plugins/phonics-assistant/references/modern-web/LICENSE` |
 | `plugins/*/avatars/*.png` | 同仓库 MIT | 为各角色生成的头像 |
 
 `skills/ub-mode/SKILL.md`（可执行适配主文件）、`references/embedded-adaptation.md`、`fw-lessons` 全文与 `templates/minimal-freertos/` 均为本仓库原创。`fw-lessons` 的方法借鉴通用工程事故复盘实践，不含第三方受版权保护的内容。
